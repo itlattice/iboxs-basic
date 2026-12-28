@@ -9,7 +9,10 @@ use Exception;
 use iboxs\basic\lib\encryption\Encryption;
 use iboxs\basic\lib\helper\Helper;
 use iboxs\basic\lib\http\Http;
+use iboxs\basic\lib\image\Image;
+use iboxs\basic\lib\image\Pdf;
 use iboxs\basic\lib\utils\Lock;
+use Imagick;
 
 /**
  * @package iboxs\basic
@@ -102,5 +105,27 @@ class Basic
             throw new Exception("Not Found Class[iboxs/redis/Redis]");
         }
         return new Lock($key);
+    }
+
+    /**
+     * 图片处理
+     * @param string $file 本地文件，不传入则需要创建图片
+     */
+    public static function Image($file=null):Image {
+        if(!class_exists(Imagick::class)) {
+            throw new Exception("Not Found Class[Imagick]");
+        }
+        return new Image($file);
+    }
+
+    /**
+     * PDF处理
+     * @param string $file 本地文件，不传入则需要创建图片
+     */
+    public static function PDF($file=null):Pdf {
+        if(!class_exists(Imagick::class)) {
+            throw new Exception("Not Found Class[Imagick]");
+        }
+        return new Pdf($file);
     }
 }
