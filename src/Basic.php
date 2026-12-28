@@ -5,9 +5,11 @@
  */
 namespace iboxs\basic;
 
+use Exception;
 use iboxs\basic\lib\encryption\Encryption;
 use iboxs\basic\lib\helper\Helper;
 use iboxs\basic\lib\http\Http;
+use iboxs\basic\lib\utils\Lock;
 
 /**
  * @package iboxs\basic
@@ -89,5 +91,16 @@ class Basic
 
     public static function Encryption(string $url):Encryption{
         return new Encryption($url);
+    }
+
+    /**
+     * 锁（本功能基于iboxs/redis包，请安装此包后使用）
+     */
+    public static function Lock(string $key):Lock
+    {
+        if(!class_exists(\iboxs\redis\Redis::class)) {
+            throw new Exception("Not Found Class[iboxs/redis/Redis]");
+        }
+        return new Lock($key);
     }
 }

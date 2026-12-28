@@ -204,7 +204,7 @@ class Http{
         if($response === false){
             $statusCode = 0;
             $responseHeaders = [];
-            curl_close($this->ch);
+            // curl_close($this->ch);
             return false;
         }
 
@@ -214,7 +214,7 @@ class Http{
         $file_content = substr($response, $header_size);
         $responseHeaders = $this->parseHeaders($header_text);
 
-        curl_close($this->ch);
+        // curl_close($this->ch);
 
         $downloaded_file = fopen($save_to, 'w');
         fwrite($downloaded_file, $file_content);
